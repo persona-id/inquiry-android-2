@@ -7,12 +7,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## [v2.63.0] - 2026-12-08 ![SDK 23+](https://img.shields.io/badge/-SDK%2023%2B-blue)
+
+### Changed
+- **Breaking change**: Apps that depend on `com.withpersona.sdk2:selfie-core`, `com.withpersona.sdk2:government-id-core`, or `com.withpersona.sdk2:document-core` instead of the bundled step artifacts must add `com.withpersona.sdk2:permissions-ui` at the same SDK version to display permission prompts. Apps using `com.withpersona.sdk2:inquiry` or the bundled step artifacts need no change.
+- The Selfie step no longer reports a `capture-lead-in-animation` page change before each non-center pose. The `playLookFrontHint`, `playLookLeftHint`, `playLookRightHint`, `playLookUpHint`, and `playLookDownHint` methods on `SelfieCaptureViewController` are deprecated and are no longer called.
+- On wide screens such as unfolded phones and tablets, inquiry content and action buttons stay in a centered column while back and close controls remain at the screen edges. The space on either side uses the step's background color or image.
+
+### Fixed
+- Fixed a crash that could occur when going back from the selfie camera and starting the selfie step again.
+
+### Removed
+- Removed the legacy selfie capture screen. All Selfie steps now use the current selfie capture screen. The `personaSelfieLookLeftDrawable`, `personaSelfieLookRightDrawable`, `personaSelfieLookLeftLottieRaw`, and `personaSelfieLookRightLottieRaw` theme attributes only applied to the legacy screen and no longer have any effect.
+
 ## [v2.62.0] - 2026-11-20 ![SDK 23+](https://img.shields.io/badge/-SDK%2023%2B-blue)
 
 ### Added
 - Added `com.withpersona.sdk2:inquiry-core` so apps can include only the verification steps they use. Depend on `inquiry-core` plus the step artifacts your inquiries need (`ui`, `government-id`, `selfie`, `document`, and `integration`) instead of `inquiry`, and use the same version for every Persona artifact. Most inquiry templates need `ui`, and steps that open in a browser tab need `integration`. If an inquiry reaches a step whose artifact is not included, it ends with `ErrorCode.IntegrationError` and a debug message naming the artifact to add. `com.withpersona.sdk2:inquiry` still includes every step.
 - Added support for reading multiple operations from a Japanese My Number card in a single NFC scan.
 - Japanese My Number NFC scans can now show a different error message, icon, and buttons for each kind of scan error, as configured for the inquiry.
+- Confirmation code entry now shows one digit box per digit of the confirmation code length set in your inquiry template.
 
 ### Changed
 - When an inquiry collects device location, the SDK now sends additional details about the location reading.
@@ -28,6 +42,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fixed a bug where a red box is drawn around a text view when it is tapped.
 - Fixed a rare crash that can occur if video recording is enabled and the recording times outs at the same time as submit is tapped.
 - Fixed a rare bug on the government ID step where the capture button can get stuck if the camera is restarted while capturing an image.
+- Fixed a bug where folding, unfolding, or rotating the device while a Government ID step with video capture was recording could make the step fail or stop responding at the end. The step now discards the interrupted recording and asks the user to capture their ID again.
 
 ## [v2.61.0] - 2026-10-21 ![SDK 23+](https://img.shields.io/badge/-SDK%2023%2B-blue)
 
