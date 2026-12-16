@@ -7,6 +7,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## [v2.64.0] - 2026-12-15 ![SDK 23+](https://img.shields.io/badge/-SDK%2023%2B-blue)
+
+### Added
+- Persona Sentinel now supports Silent Network Authentication. Requires `com.withpersona.sdk2:sna-impl` at the same SDK version, which requires Android API 24 or higher.
+- On Android 15 and later, the SDK reports whether the screen is being recorded or shared during an inquiry. The SDK now declares the normal (no prompt) `android.permission.DETECT_SCREEN_RECORDING` permission; if you remove it from your merged manifest, the status is reported as unavailable.
+- On Android 14 and later, the SDK reports which inquiry step was on screen when the user takes a screenshot. The SDK now declares the normal (no prompt) `android.permission.DETECT_SCREEN_CAPTURE` permission; if you remove it from your merged manifest, screenshots are not reported. For each screenshot taken while the inquiry is on screen, Android shows the user a system notice that your app detected the screenshot. Removing the permission also removes that notice.
+
+### Changed
+- The SDK now sends whether the device supports NFC to Persona along with the other device information it already collects.
+- Submitting a Selfie step that records video now takes less time.
+- The Selfie step camera now starts detecting faces sooner after it opens.
+- **Breaking change**: Persona Inquiry, Persona Sentinel, and `com.withpersona.sdk2:sna-impl` should use the same SDK version. Mixing versions can cause build failures or a crash when an inquiry starts. Update all Persona SDK dependencies together.
+
+### Fixed
+- Fixed an issue where opening the camera could freeze the app on some devices.
+
 ## [v2.63.0] - 2026-12-08 ![SDK 23+](https://img.shields.io/badge/-SDK%2023%2B-blue)
 
 ### Changed
